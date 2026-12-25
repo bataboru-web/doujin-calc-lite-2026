@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="同人サークル・即売会（冬コミC109・コミティア・文学フリマ等）向けの印刷部数＆損益分岐点計算、12月31日棚卸高・売上原価自動計算、電波ゼロの会場で使えるオフラインお釣り電卓。登録不要・外部送信ゼロ。">
+<link rel="canonical" href="https://bataboru-web.github.io/doujin-calc-lite-2026/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="同人サークル 印刷損益分岐・12/31棚卸し＆会場オフラインお釣り電卓（無料版｜2026年最新）">
+<meta property="og:description" content="何部売れば黒字？12/31の残部数棚卸高はいくら？BOOTH事後通販（5.6%+45円）や書店委託の手取り差も即計算。電波の届かない即売会会場でも動くオフライン無料ツール。">
+<meta property="og:url" content="https://bataboru-web.github.io/doujin-calc-lite-2026/">
+<meta property="og:image" content="https://bataboru-web.github.io/doujin-calc-lite-2026/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="同人サークル 印刷損益分岐・12/31棚卸し＆会場オフラインお釣り電卓（無料版）">
+<meta name="twitter:description" content="損益分岐部数・12/31期末棚卸高・BOOTH(5.6%+45円)/書店委託比較・会場お釣り電卓を1画面に。登録不要・完全オフライン。">
+<meta name="twitter:image" content="https://bataboru-web.github.io/doujin-calc-lite-2026/og-image.png">
+<title>同人サークル 印刷損益分岐・12/31棚卸し＆会場お釣り電卓（無料お試し版｜2026年最新）</title>
+<style>
+  :root {
+    --bg: #F6F7F9;
+    --surface: #FFFFFF;
+    --surface-sub: #F1F3F6;
+    --ink: #17212B;
+    --ink-2: #43505E;
+    --ink-3: #687584;
+    --border: #DCE1E7;
+    --border-strong: #C2CAD4;
+    --teal: #0F6A5B;
+    --teal-hover: #0B5246;
+    --teal-soft: #E7F3F0;
+    --teal-border: #B5DBD3;
+    --amber: #B45309;
+    --amber-soft: #FEF4E6;
+    --amber-border: #F2CE9E;
+    --danger: #B42318;
+    --danger-soft: #FDF2F2;
+    --danger-border: #F2C1BD;
+    --radius: 10px;
+    --font: 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-size: 14px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    line-height: 1.55;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(23,33,43,0.04);
+  }
+  .header-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    background: var(--teal);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 16.5px; font-weight: 700; line-height: 1.3; }
+  .brand p { margin: 2px 0 0; font-size: 12px; color: var(--ink-3); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .badge-teal { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal-border); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-slate { background: var(--surface-sub); color: var(--ink-2); border: 1px solid var(--border); }
+
+  .main { max-width: 1040px; width: 100%; margin: 0 auto; padding: 18px 20px 44px; flex: 1; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(23,33,43,0.04);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+  .card-title { margin: 0; font-size: 15px; font-weight: 700; }
+  .card-desc { margin: 0 0 14px; font-size: 12.5px; color: var(--ink-2); }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+  .field input, .field select {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 14px;
+    font-family: var(--font);
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+  }
+  .field input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15,106,91,0.12); }
+
+  .kpi-box {
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .kpi-box.ok { background: var(--teal-soft); border-color: var(--teal-border); }
+  .kpi-box.warn { background: var(--amber-soft); border-color: var(--amber-border); }
+  .kpi-box.bad { background: var(--danger-soft); border-color: var(--danger-border); }
+  .kpi-label { font-size: 11.5px; color: var(--ink-2); font-weight: 700; }
+  .kpi-val { font-size: 20px; font-weight: 700; margin-top: 2px; }
+  .kpi-box.ok .kpi-val { color: var(--teal); }
+  .kpi-box.warn .kpi-val { color: var(--amber); }
+  .kpi-box.bad .kpi-val { color: var(--danger); }
+  .kpi-sub { font-size: 11px; color: var(--ink-3); margin-top: 2px; }
+
+  .table-wrap { overflow-x: auto; margin-top: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: var(--surface-sub); color: var(--ink-2); font-weight: 700; white-space: nowrap; }
+  th.num, td.num { text-align: right; white-space: nowrap; }
+
+  .pos-btns { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+  .pos-btn {
+    appearance: none;
+    border: 1px solid var(--border-strong);
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    min-width: 84px;
+  }
+  .pos-btn:hover { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); }
+  .pos-btn.primary { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .pos-btn.primary:hover { background: var(--teal-hover); color: #fff; }
+  .pos-btn.clear { background: var(--surface-sub); color: var(--ink-2); }
+
+  .upgrade-card {
+    background: #FAFBFB;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    margin-top: 16px;
+  }
+  .feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin: 10px 0 14px;
+    padding: 0;
+    list-style: none;
+  }
+  .feature-grid li { position: relative; padding-left: 16px; }
+  .feature-grid li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+  .upgrade-cta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 12px; }
+  .upgrade-btn {
+    display: inline-flex;
+    align-items: center;
+    background: var(--teal);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 7px;
+  }
+  .upgrade-btn:hover { background: var(--teal-hover); }
+  .upgrade-note {
+    font-size: 12px;
+    color: var(--ink-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 0;
+  }
+
+  .footer {
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 14px 20px 28px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 768px) {
+    .grid-2, .grid-3, .grid-4, .feature-grid { grid-template-columns: 1fr; }
+    .header-inner { padding: 14px; }
+    .main { padding: 12px 12px 36px; }
+    .card { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">無料</div>
+      <div>
+        <h1>同人サークル 印刷損益分岐・12/31棚卸し＆会場お釣り電卓</h1>
+        <p>冬コミ・コミティア・文学フリマ・BOOTH事後通販対応｜電波ゼロでも動く完全オフラインツール</p>
+      </div>
+    </div>
+    <span class="badge badge-slate">無料お試し版（単体ツール）</span>
+  </div>
+</header>
+
+<main class="main">
+  <!-- 1. 会場オフライン簡易お釣り＆会計電卓 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">1. 即売会会場 オフラインお釣り電卓（スマホワンタップ対応）</h2>
+      <span class="badge badge-teal">電波ゼロのビッグサイトでも動作</span>
+    </div>
+    <p class="card-desc">
+      頒布単価をタップして合計金額を出し、お預かり金（¥1,000 / ¥5,000 / ¥10,000）を押すだけでお釣りを瞬時に表示します。
+    </p>
+    <div class="pos-btns">
+      <button type="button" class="pos-btn" data-add="100">+¥100</button>
+      <button type="button" class="pos-btn" data-add="300">+¥300</button>
+      <button type="button" class="pos-btn" data-add="500">+¥500</button>
+      <button type="button" class="pos-btn" data-add="700">+¥700</button>
+      <button type="button" class="pos-btn" data-add="1000">+¥1,000</button>
+      <button type="button" class="pos-btn" data-add="1500">+¥1,500</button>
+      <button type="button" class="pos-btn clear" id="posClear">リセット</button>
+    </div>
+    <div class="grid-3" style="margin-top:8px;">
+      <div class="field">
+        <label for="posTotal">お会計合計（円）</label>
+        <input type="number" id="posTotal" min="0" step="100" value="1500">
+      </div>
+      <div class="field">
+        <label for="posPaid">お預かり金額（円）</label>
+        <input type="number" id="posPaid" min="0" step="100" value="5000">
+        <div class="pos-btns" style="margin:4px 0 0;">
+          <button type="button" class="pos-btn" style="padding:5px 10px;font-size:12px;min-width:0;" data-paid="1000">¥1,000</button>
+          <button type="button" class="pos-btn" style="padding:5px 10px;font-size:12px;min-width:0;" data-paid="2000">¥2,000</button>
+          <button type="button" class="pos-btn" style="padding:5px 10px;font-size:12px;min-width:0;" data-paid="5000">¥5,000</button>
+          <button type="button" class="pos-btn" style="padding:5px 10px;font-size:12px;min-width:0;" data-paid="10000">¥10,000</button>
+        </div>
+      </div>
+      <div class="kpi-box ok" id="posChangeBox">
+        <div class="kpi-label">お釣り（返却額）</div>
+        <div class="kpi-val num" id="posChangeVal">¥3,500</div>
+        <div class="kpi-sub" id="posChangeSub">500円玉×1・千円札×3 など</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 12月31日 期末棚卸高＆当年売上原価 自動計算 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">2. 確定申告の必須実務：12月31日 期末棚卸高＆当年売上原価 自動計算</h2>
+      <span class="badge badge-amber">冬コミ直後の残部数処理ミスを防止</span>
+    </div>
+    <p class="card-desc">
+      確定申告では「印刷費の全額」ではなく、<strong>当年売上原価 ＝ 期首在庫 ＋ 当期印刷費 − 12/31期末棚卸高（残部数×1冊単価）</strong> を経費にします。冬コミ終了後の12/31在庫価値を一発計算します。
+    </p>
+    <div class="grid-4">
+      <div class="field">
+        <label for="invPrintCost">当期 印刷費総額（円）</label>
+        <input type="number" id="invPrintCost" min="0" step="1000" value="120000">
+      </div>
+      <div class="field">
+        <label for="invPrintQty">総印刷部数（部）</label>
+        <input type="number" id="invPrintQty" min="1" step="10" value="300">
+      </div>
+      <div class="field">
+        <label for="invOpenVal">期首在庫高（前年12/31繰越・円）</label>
+        <input type="number" id="invOpenVal" min="0" step="1000" value="0">
+      </div>
+      <div class="field">
+        <label for="invEndQty">12/31時点 残部数（部）</label>
+        <input type="number" id="invEndQty" min="0" step="1" value="85">
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:12px;" id="invKpis"></div>
+  </section>
+
+  <!-- 3. 印刷部数・損益分岐点＆販売チャネル手取り比較 -->
+  <section class="card">
+    <div class="card-head">
+      <h2 class="card-title">3. 印刷部数・損益分岐点 ＆ BOOTH事後通販・書店委託 手取り比較</h2>
+      <span class="badge badge-slate">BOOTH改定(5.6%+45円)対応</span>
+    </div>
+    <p class="card-desc">
+      「何部売れば赤字にならないか」「会場・BOOTH通販・書店委託（掛率60%/70%）で手取りがいくら変わるか」を即試算します。
+    </p>
+    <div class="grid-4">
+      <div class="field">
+        <label for="bePrintCost">新刊 印刷・製本費（円）</label>
+        <input type="number" id="bePrintCost" min="0" step="1000" value="95000">
+      </div>
+      <div class="field">
+        <label for="beEventCost">参加費・交通・設営費（円）</label>
+        <input type="number" id="beEventCost" min="0" step="1000" value="25000">
+      </div>
+      <div class="field">
+        <label for="beQty">印刷部数（部）</label>
+        <input type="number" id="beQty" min="1" step="10" value="200">
+      </div>
+      <div class="field">
+        <label for="bePrice">頒布価格（1冊・円）</label>
+        <input type="number" id="bePrice" min="100" step="100" value="1000">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>販売チャネル / 手数料ルール</th>
+            <th class="num">1冊手取り</th>
+            <th class="num">損益分岐部数</th>
+            <th class="num">完売時 粗利</th>
+          </tr>
+        </thead>
+        <tbody id="beTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Upgrade Guide -->
+  <section class="upgrade-card" aria-label="完全版のご案内">
+    <div class="card-head">
+      <h2 class="card-title">即売会の在庫連動レジから、12/31棚卸し・BOOTH通販・確定申告レポートまで全部まとめるなら「完全版」</h2>
+      <span class="badge badge-teal">単一HTML・買い切り・オフライン</span>
+    </div>
+    <p style="margin:0;font-size:12.5px;color:var(--ink-2);">
+      この無料版は単発試算・簡易お釣り計算に特化しています。複数作品の一括管理や確定申告転記用レポートは<strong>『令和8年分（2026年分）同人サークル・即売会向け オフライン頒布レジ＆収支・12/31棚卸し・BOOTH通販管理キット（完全版）』</strong>に収録されています。
+    </p>
+    <ul class="feature-grid">
+      <li><strong>会場オフライン頒布レジ</strong>（作品タップ→まとめ買い会計→お釣り表示→在庫自動減算＆売上自動記帳）</li>
+      <li><strong>全作品 12/31期末棚卸帳</strong>（印刷単価・会場頒布・通販/委託・見本誌から期末棚卸高＆売上原価を自動集計）</li>
+      <li><strong>BOOTH事後通販（5.6%+45円）＆書店委託</strong>（メロンブックス/とらのあな等・掛率カスタム）一元管理</li>
+      <li><strong>イベント経費帳</strong>（参加費・遠征交通宿泊・設営備品・梱包発送・印刷費）＆ UTF-8 BOM付CSV出力</li>
+      <li><strong>令和8年分 基礎控除最大104万・給与所得控除74万・副業20万円ライン判定</strong></li>
+      <li><strong>A4印刷/PDF申告用レポート</strong>（収支内訳書転記用の期首/仕入/期末棚卸ブロック付）＆14項目チェックリスト</li>
+    </ul>
+    <div class="upgrade-cta">
+      <a class="upgrade-btn" href="https://creator-tax-kit.booth.pm/items/9507401" target="_blank" rel="noopener noreferrer">
+        BOOTHで完全版キットを見る →
+      </a>
+      <span style="font-size:12px;color:var(--ink-2);font-weight:600;">早割 ¥780（通常予定 ¥1,280・買い切り）｜無料DL版 ¥0 あり</span>
+    </div>
+    <p class="upgrade-note">
+      ※ 完全版・無料版ともに外部サーバーへのデータ送信は一切ありません（完全オフライン動作）。本ツールは計算補助・集計サポートツールであり、個別具体的な税務相談・申告代行は行いません。最終的な税務判断は国税庁・所轄税務署・税理士へご確認ください。
+    </p>
+  </section>
+</main>
+
+<footer class="footer">
+  同人サークル 印刷損益分岐・12/31棚卸し＆会場お釣り電卓（無料お試し版）｜ 2026年12月25日時点公式基準 ｜ 完全オフライン動作
+</footer>
+
+<script>
+(() => {
+  'use strict';
+  const STORAGE_KEY = 'doujin_calc_lite_2026_v1';
+  const yen = (n) => '¥' + Math.round(n).toLocaleString('ja-JP');
+
+  function calcCoinsBreakdown(amount) {
+    if (amount <= 0) return 'お釣りなし';
+    const denoms = [
+      [5000, '5千円札'], [1000, '千円札'], [500, '500円玉'], [100, '100円玉']
+    ];
+    let rem = amount;
+    const parts = [];
+    for (const [d, label] of denoms) {
+      const cnt = Math.floor(rem / d);
+      if (cnt > 0) {
+        parts.push(`${label}×${cnt}`);
+        rem -= cnt * d;
+      }
+    }
+    if (rem > 0) parts.push(`端数${rem}円`);
+    return parts.join('・');
+  }
+
+  function renderPos() {
+    const total = Math.max(0, Number(document.getElementById('posTotal').value) || 0);
+    const paid = Math.max(0, Number(document.getElementById('posPaid').value) || 0);
+    const diff = paid - total;
+    const box = document.getElementById('posChangeBox');
+    const val = document.getElementById('posChangeVal');
+    const sub = document.getElementById('posChangeSub');
+    if (diff < 0) {
+      box.className = 'kpi-box bad';
+      val.textContent = `不足 ${yen(Math.abs(diff))}`;
+      sub.textContent = 'お預かり金額が不足しています';
+    } else {
+      box.className = 'kpi-box ok';
+      val.textContent = yen(diff);
+      sub.textContent = calcCoinsBreakdown(diff);
+    }
+  }
+
+  function renderInventory() {
+    const printCost = Math.max(0, Number(document.getElementById('invPrintCost').value) || 0);
+    const printQty = Math.max(1, Number(document.getElementById('invPrintQty').value) || 1);
+    const openVal = Math.max(0, Number(document.getElementById('invOpenVal').value) || 0);
+    const endQty = Math.max(0, Number(document.getElementById('invEndQty').value) || 0);
+
+    const unitCost = printCost / printQty;
+    const endVal = Math.round(unitCost * endQty);
+    const cogs = Math.max(0, openVal + printCost - endVal);
+
+    document.getElementById('invKpis').innerHTML = `
+      <div class="kpi-box">
+        <div class="kpi-label">1冊あたり印刷原価（単価）</div>
+        <div class="kpi-val num">${unitCost.toFixed(1)}円</div>
+        <div class="kpi-sub">${yen(printCost)} ÷ ${printQty}部</div>
+      </div>
+      <div class="kpi-box warn">
+        <div class="kpi-label">12/31 期末商品棚卸高（翌年繰越）</div>
+        <div class="kpi-val num">${yen(endVal)}</div>
+        <div class="kpi-sub">残 ${endQty}部 × ${unitCost.toFixed(1)}円</div>
+      </div>
+      <div class="kpi-box ok">
+        <div class="kpi-label">当年 売上原価（当年経費算入額）</div>
+        <div class="kpi-val num">${yen(cogs)}</div>
+        <div class="kpi-sub">期首 ${yen(openVal)} ＋ 印刷 ${yen(printCost)} − 期末 ${yen(endVal)}</div>
+      </div>
+    `;
+  }
+
+  function renderBreakEven() {
+    const printCost = Math.max(0, Number(document.getElementById('bePrintCost').value) || 0);
+    const eventCost = Math.max(0, Number(document.getElementById('beEventCost').value) || 0);
+    const qty = Math.max(1, Number(document.getElementById('beQty').value) || 1);
+    const price = Math.max(100, Number(document.getElementById('bePrice').value) || 100);
+    const totalCost = printCost + eventCost;
+
+    const boothFee = Math.ceil(price * 0.056 + 45);
+    const channels = [
+      { name: '即売会 会場直接頒布（手数料 0%）', netPerBook: price },
+      { name: 'BOOTH 事後通販（5.6%+45円切上 ※2025/10改定）', netPerBook: Math.max(0, price - boothFee) },
+      { name: '同人書店 委託販売（掛率 70%目安）', netPerBook: Math.floor(price * 0.70) },
+      { name: '同人書店 委託販売（掛率 65%目安）', netPerBook: Math.floor(price * 0.65) },
+      { name: '同人書店 委託販売（掛率 60%目安）', netPerBook: Math.floor(price * 0.60) }
+    ];
+
+    document.getElementById('beTableBody').innerHTML = channels.map(ch => {
+      const beQty = ch.netPerBook > 0 ? Math.ceil(totalCost / ch.netPerBook) : Infinity;
+      const beText = beQty <= qty ? `${beQty}部（完売率 ${Math.round(beQty / qty * 100)}%）` : `赤字見込（必要 ${beQty}部 > ${qty}部）`;
+      const fullProfit = ch.netPerBook * qty - totalCost;
+      return `
+        <tr>
+          <td><strong>${ch.name}</strong></td>
+          <td class="num">${yen(ch.netPerBook)}</td>
+          <td class="num" style="color:${beQty <= qty ? 'var(--teal)' : 'var(--danger)'};font-weight:700;">${beText}</td>
+          <td class="num" style="color:${fullProfit >= 0 ? 'var(--ink)' : 'var(--danger)'};font-weight:700;">${fullProfit >= 0 ? '+' : ''}${yen(fullProfit)}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        posTotal: document.getElementById('posTotal').value,
+        posPaid: document.getElementById('posPaid').value,
+        invPrintCost: document.getElementById('invPrintCost').value,
+        invPrintQty: document.getElementById('invPrintQty').value,
+        invOpenVal: document.getElementById('invOpenVal').value,
+        invEndQty: document.getElementById('invEndQty').value,
+        bePrintCost: document.getElementById('bePrintCost').value,
+        beEventCost: document.getElementById('beEventCost').value,
+        beQty: document.getElementById('beQty').value,
+        bePrice: document.getElementById('bePrice').value
+      }));
+    } catch (_) {}
+  }
+
+  function loadState() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (!s) return;
+      Object.keys(s).forEach(k => {
+        const el = document.getElementById(k);
+        if (el && s[k] !== undefined) el.value = s[k];
+      });
+    } catch (_) {}
+  }
+
+  function renderAll() {
+    renderPos();
+    renderInventory();
+    renderBreakEven();
+    saveState();
+  }
+
+  loadState();
+
+  document.querySelectorAll('[data-add]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById('posTotal');
+      el.value = (Number(el.value) || 0) + Number(btn.dataset.add);
+      renderAll();
+    });
+  });
+  document.getElementById('posClear').addEventListener('click', () => {
+    document.getElementById('posTotal').value = 0;
+    document.getElementById('posPaid').value = 0;
+    renderAll();
+  });
+  document.querySelectorAll('[data-paid]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('posPaid').value = btn.dataset.paid;
+      renderAll();
+    });
+  });
+
+  ['posTotal','posPaid','invPrintCost','invPrintQty','invOpenVal','invEndQty','bePrintCost','beEventCost','beQty','bePrice'].forEach(id => {
+    document.getElementById(id).addEventListener('input', renderAll);
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
